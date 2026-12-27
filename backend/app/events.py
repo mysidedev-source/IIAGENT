@@ -5,6 +5,7 @@ import json
 import os
 import sqlite3
 from datetime import datetime, timezone
+from enum import Enum
 from pathlib import Path
 from typing import Any
 from uuid import UUID
@@ -14,9 +15,6 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
 router = APIRouter(prefix="/api/v1", tags=["events"])
-
-
-from enum import Enum
 
 
 class EventType(str, Enum):
